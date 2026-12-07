@@ -10,7 +10,7 @@ iPhone / iPad / Mac 投屏到这台 Mac 时，系统每次都会弹一个「是�
 
 ### 1. 下载
 
-到 [Releases](https://github.com/JesseBa1/airplay-accept/releases/latest) 下载 `airplay-accept-v1.0.0.zip`，解压到**一个固定的文件夹**（例如「文稿」里新建一个 `AirPlay自动接受`）。
+到 [Releases](https://github.com/JesseBa1/airplay-accept/releases/latest) 下载 `airplay-accept-v1.0.1.zip`，解压到**一个固定的文件夹**（例如「文稿」里新建一个 `AirPlay自动接受`）。
 
 > 解压后**不要挪动**这个文件夹，后面挪动需要重新授权。
 
@@ -108,6 +108,7 @@ OUT=dist/airplay-accept ./build.sh   # 或输出到指定位置
 - 用 macOS 自带的「辅助功能」接口监听系统确认框并点击「Accept」，不注入任何系统进程、不改系统文件。
 - 实测本机的确认框由 `NotificationCenter` 的 `AXSystemDialog` 承载，按钮文案在 `description` 里（标题为空），程序对这种情况做了兼容。
 - 同时监听 `AirPlayUIAgent`、`ControlCenter`、`NotificationCenter`；窗口一出现立即点击，另有 0.5 秒轮询兜底。
+- 不依赖发送设备的名称，也不依赖系统语言：优先按本地化的「接受 / 允许 / Accept…」按钮匹配；文字里没有 AirPlay 字样时，只要有成对的「拒绝」按钮且是系统对话框也认。iPhone、iPad、Mac 等名称不同的设备都能处理。
 - 只处理本机的确认框；第三方投屏软件自带的接收器不适用。
 
 ## 安全提醒

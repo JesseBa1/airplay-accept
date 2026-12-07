@@ -5,6 +5,9 @@
 //       通知，窗口一出现立即扫描并按下「接受 / Accept」；随后 50/120/250/500/1000ms
 //       连续补扫（防止窗口刚创建、按钮还没进 AX 树）。另有 0.5s 慢轮询兜底。
 //
+// 识别不依赖设备名：优先匹配本地化的接受按钮；NotificationCenter 里再要求
+// 文字含 AirPlay 关键字，或存在成对的「拒绝」按钮且是系统对话框。
+//
 // 不注入系统进程、不改系统文件，只做真实的按钮点击。
 //
 // 编译：./build.sh
@@ -55,6 +58,20 @@ static NSArray<NSString *> *AcceptTitles(void) {
     return titles;
 }
 
+static NSArray<NSString *> *DeclineTitles(void) {
+    static NSArray<NSString *> *titles;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        titles = @[
+            @"Decline", @"Decline Connection", @"Deny", @"Reject",
+            @"拒绝", @"拒絕", @"拒绝连接", @"拒絕連線",
+            @"拒否", @"거절", @"Ablehnen", @"Refuser", @"Rechazar",
+            @"Rifiuta", @"Weigeren", @"Recusar", @"Отклонить"
+        ];
+    });
+    return titles;
+}
+
 static id CopyAttr(AXUIElementRef el, CFStringRef attr) {
     CFTypeRef value = NULL;
     if (AXUIElementCopyAttributeValue(el, attr, &value) != kAXErrorSuccess || !value) {
@@ -68,24 +85,34 @@ static NSString *ElementTitle(AXUIElementRef el) {
     if (value.length) return value;
     value = CopyAttr(el, kAXDescriptionAttribute);
     if (value.length) return value;
+    value = CopyAttr(el, kAXIdentifierAttribute);
+    if (value.length) return value;
     value = CopyAttr(el, kAXValueAttribute);
     return value.length ? value : @"";
 }
 
-static BOOL IsAcceptTitle(NSString *title) {
+static BOOL MatchesAny(NSString *title, NSArray<NSString *> *candidates) {
     NSString *trimmed = [title stringByTrimmingCharactersInSet:
                          [NSCharacterSet whitespaceAndNewlineCharacterSet]];
     if (!trimmed.length) return NO;
-    for (NSString *candidate in AcceptTitles()) {
+    for (NSString *candidate in candidates) {
         if ([trimmed caseInsensitiveCompare:candidate] == NSOrderedSame) return YES;
     }
     return NO;
 }
 
+static BOOL IsAcceptTitle(NSString *title) {
+    return MatchesAny(title, AcceptTitles());
+}
+
+static BOOL IsDeclineTitle(NSString *title) {
+    return MatchesAny(title, DeclineTitles());
+}
+
 static BOOL ContainsAirPlayKeyword(NSString *text) {
     NSString *lower = text.lowercaseString;
-    for (NSString *keyword in @[@"airplay", @"隔空播放", @"屏幕镜像", @"鏡像",
-                                @"镜像", @"mirroring", @"投屏"]) {
+    for (NSString *keyword in @[@"airplay", @"隔空播放", @"屏幕镜像", @"螢幕鏡像",
+                                @"鏡像", @"镜像", @"mirroring", @"投屏"]) {
         if ([lower containsString:keyword]) return YES;
     }
     return NO;
@@ -157,11 +184,21 @@ static void HandleWindow(AXUIElementRef win, NSString *appName,
     id enabled = CopyAttr(target, kAXEnabledAttribute);
     if (enabled && ![enabled boolValue]) return;
 
-    // NotificationCenter 里还有别的系统弹窗，必须确认文字里提到 AirPlay 才点
+    // 识别不依赖设备名/语言：文字里提到 AirPlay，或这是带「拒绝」按钮的系统确认框
     if (requireKeyword) {
         NSString *blob = [windowTitle stringByAppendingFormat:@" %@",
                           [texts componentsJoinedByString:@" "]];
-        if (!ContainsAirPlayKeyword(blob)) return;
+        if (!ContainsAirPlayKeyword(blob)) {
+            BOOL hasDecline = NO;
+            for (id button in buttons) {
+                if (IsDeclineTitle(ElementTitle((__bridge AXUIElementRef)button))) {
+                    hasDecline = YES;
+                    break;
+                }
+            }
+            BOOL systemDialog = [subrole isEqualToString:(__bridge NSString *)kAXSystemDialogSubrole];
+            if (!(hasDecline && systemDialog)) return;
+        }
     }
 
     NSString *identity = WindowIdentity(win);
