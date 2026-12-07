@@ -120,6 +120,11 @@ Requer Xcode Command Line Tools (`xcode-select --install`).
 
 Aceitar automaticamente significa que **qualquer dispositivo permitido na mesma rede pode transmitir sem confirmação**. Mantenha "Permitir AirPlay para" em "Usuário atual / Contatos" ou execute a ferramenta apenas quando precisar.
 
+## Contribuidores
+
+- [JesseBa1](https://github.com/JesseBa1) — requisitos, testes e lançamentos
+- DeepSeek — colaboração em código
+
 ## Manutenção
 
 - A permissão de Acessibilidade é vinculada ao **caminho absoluto**: mover a pasta ou recompilar o binário exige autorizar novamente.

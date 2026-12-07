@@ -120,6 +120,11 @@ Requires Xcode Command Line Tools (`xcode-select --install`).
 
 Auto-accept means **any allowed device on the same network can AirPlay without confirmation**. Keep "Allow AirPlay for" at "Current User / Contacts", or run the tool only when you need it.
 
+## Contributors
+
+- [JesseBa1](https://github.com/JesseBa1) — requirements, testing and releases
+- DeepSeek — code collaboration
+
 ## Maintenance
 
 - Accessibility permission is bound to the **absolute path**: moving the folder or rebuilding the binary invalidates it, and you must re-authorize.

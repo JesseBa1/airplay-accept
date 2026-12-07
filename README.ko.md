@@ -120,6 +120,11 @@ Xcode Command Line Tools가 필요합니다(`xcode-select --install`).
 
 자동 수락은 **같은 네트워크에서 허용된 기기가 확인 없이 AirPlay할 수 있음**을 뜻합니다. 「AirPlay 허용」을 「현재 사용자 / 연락처」로 유지하거나, 필요할 때만 이 도구를 실행하세요.
 
+## 기여자
+
+- [JesseBa1](https://github.com/JesseBa1) — 요구사항, 테스트, 릴리스
+- DeepSeek — 코드 협업
+
 ## 유지 관리
 
 - 손쉬운 사용 권한은 **절대 경로**에 연결됩니다. 폴더를 옮기거나 다시 빌드하면 재허용이 필요합니다.
