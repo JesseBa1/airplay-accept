@@ -29,6 +29,8 @@ iPhone / iPad / Mac 投屏到本机时，macOS 的 `AirPlayUIAgent` 会弹确认
 
 首次运行会要求「辅助功能」权限：
 
+> 从 Release 下载的二进制若被 Gatekeeper 拦截，先执行 `xattr -d com.apple.quarantine ./airplay-accept`。
+
 系统设置 > 隐私与安全性 > 辅助功能 → 点 `+` 加入本目录的 `airplay-accept`（或允许运行它的终端）并勾选。
 
 > 重新编译后如果失效，把辅助功能里的旧条目删掉再加一次。
