@@ -1,3 +1,5 @@
+[中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português](README.pt-BR.md)
+
 # AirPlay 自动接受
 
 用 Windows 上的 TuneBlade 等工具把音频投到这台 Mac 时，每次连接 macOS 都会弹一个「是否允许 AirPlay」的确认框，必须手点「接受」。这个工具帮你自动点。
