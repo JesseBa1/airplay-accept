@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.local.airplay-accept</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__DIR__/airplay-accept</string>
+        <string>--watch</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>NSUnbufferedIO</key>
+        <string>YES</string>
+    </dict>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>/Users/jessebai/Library/Logs/airplay-accept.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/jessebai/Library/Logs/airplay-accept.log</string>
+</dict>
+</plist>
