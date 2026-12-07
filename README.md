@@ -16,7 +16,7 @@ iPhone / iPad / Mac 投屏到这台 Mac 时，系统每次都会弹一个「是�
 
 ### 2. 运行安装脚本
 
-在解压出来的文件夹里，**右键**点 `安装.command` → 选「打开」→ 再点一次「打开」。
+在解压出来的文件夹里，**右键**点 `install.command`（安装）→ 选「打开」→ 再点一次「打开」。
 
 会弹出一个终端窗口，自动完成注册和环境检查，并打开「辅助功能」设置页。看到 **3/3 完成** 就可以关掉终端窗口。
 
@@ -51,7 +51,7 @@ tail -f ~/Library/Logs/airplay-accept.log
 
 ## 卸载
 
-在文件夹里**右键** `卸载.command` → 「打开」。
+在文件夹里**右键** `uninstall.command` → 「打开」。
 
 或者手动执行：
 
@@ -64,7 +64,7 @@ rm ~/Library/LaunchAgents/com.local.airplay-accept.plist
 
 ## 常见问题
 
-**双击 `安装.command`，提示「无法打开，因为来自身份不明的开发者」**
+**双击 `install.command`，提示「无法打开，因为来自身份不明的开发者」**
 
 右键 → 打开 → 再点「打开」。如果还不行，打开「终端」，粘贴（把路径换成你的解压位置）：
 
@@ -92,7 +92,7 @@ launchctl kickstart -k "gui/$(id -u)/com.local.airplay-accept"
 
 **换 Mac / 移动了文件夹**
 
-重新执行一次 `安装.command`，并在辅助功能里重新勾选（授权是按文件路径记的）。
+重新执行一次 `install.command`，并在辅助功能里重新勾选（授权是按文件路径记的）。
 
 ## 从源码构建（开发者）
 
