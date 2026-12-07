@@ -1,10 +1,16 @@
 # AirPlay 自动接受
 
-iPhone / iPad / Mac 投屏到这台 Mac 时，系统每次都会弹一个「是否允许 AirPlay」的确认框。这个工具会帮你自动点「接受」。
+用 Windows 上的 TuneBlade 等工具把音频投到这台 Mac 时，每次连接 macOS 都会弹一个「是否允许 AirPlay」的确认框，必须手点「接受」。这个工具帮你自动点。
 
 - 弹窗一出现就点，通常 0.1 秒内
 - 装一次，登录后自动运行，重启电脑也不用管
 - 支持 Intel 和 Apple Silicon 两种 Mac（macOS 13 及以上）
+
+## 使用场景
+
+- **主要用途：Windows → Mac 投音频。** 在 Windows 上用 [TuneBlade](https://www.tuneblade.com/)（或其它第三方 AirPlay 发送端）连到这台 Mac，macOS 每次都会弹确认框，用本工具免去手点。
+- **Apple 设备（iPhone / iPad / Mac）**：一般不需要——系统通常会直接接受或已有信任；偶尔弹框时本工具同样能处理。
+- 凡是会弹出「接受 / 拒绝」确认框的 AirPlay 接收请求，都适用。
 
 ## 安装（3 步）
 
